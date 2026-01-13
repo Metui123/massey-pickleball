@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Massey University Pickleball Club</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #7c3aed, #22c55e, #38bdf8);
+      color: #1f2933;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: white;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: -2rem auto 3rem;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      color: #4f46e5;
+    }
+
+    .time {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+
+    .advanced { background: #ef4444; }
+    .beginner { background: #22c55e; }
+    .social { background: #0ea5e9; }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.7rem;
+      margin-top: 0.3rem;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 1rem;
+    }
+
+    button {
+      margin-top: 1.2rem;
+      width: 100%;
+      padding: 0.8rem;
+      border: none;
+      border-radius: 999px;
+      background: #4f46e5;
+      color: white;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .count {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      color: white;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Massey University Pickleball Club</h1>
+  <p>Fast rallies, great people, and good vibes. Join us during the week for competitive matches, beginner sessions, or relaxed social play.</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h2>Wednesday</h2>
+    <div class="time">6:00 pm – 8:00 pm</div>
+    <span class="tag advanced">Advanced & Intermediate</span>
+
+    <label>Your name</label>
+    <input type="text" placeholder="Enter your name" />
+
+    <label>Number of players joining</label>
+    <input type="number" min="1" placeholder="e.g. 1" />
+
+    <button onclick="updateCount('wed')">Join Session</button>
+    <div class="count" id="wed-count">Total joined: 0</div>
+  </div>
+
+  <div class="card">
+    <h2>Thursday</h2>
+    <div class="time">6:00 pm – 8:00 pm</div>
+    <span class="tag beginner">Beginners</span>
+
+    <label>Your name</label>
+    <input type="text" placeholder="Enter your name" />
+
+    <label>Number of players joining</label>
+    <input type="number" min="1" placeholder="e.g. 1" />
+
+    <button onclick="updateCount('thu')">Join Session</button>
+    <div class="count" id="thu-count">Total joined: 0</div>
+  </div>
+
+  <div class="card">
+    <h2>Sunday</h2>
+    <div class="time">6:00 pm – 8:00 pm</div>
+    <span class="tag social">Social Play</span>
+
+    <label>Your name</label>
+    <input type="text" placeholder="Enter your name" />
+
+    <label>Number of players joining</label>
+    <input type="number" min="1" placeholder="e.g. 1" />
+
+    <button onclick="updateCount('sun')">Join Session</button>
+    <div class="count" id="sun-count">Total joined: 0</div>
+  </div>
+
+</main>
+
+<footer>
+  © Massey University Pickleball Club · All skill levels welcome
+</footer>
+
+<script>
+  const counts = { wed: 0, thu: 0, sun: 0 };
+
+  function updateCount(day) {
+    const inputs = event.target.parentElement.querySelectorAll('input[type="number"]');
+    const number = parseInt(inputs[0].value);
+
+    if (!number || number < 1) {
+      alert('Please enter a valid number of players');
+      return;
+    }
+
+    counts[day] += number;
+    document.getElementById(day + '-count').textContent = `Total joined: ${counts[day]}`;
+    inputs[0].value = '';
+  }
+</script>
+
+</body>
+</html>
